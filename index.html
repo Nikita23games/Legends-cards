@@ -3,23 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Legendary Cards: Professional Edition</title>
+    <title>Legendary Cards: Full Collection</title>
     <style>
         :root {
-            --bg: #0b0b0b; --card-bg: #161616; --accent: #f1c40f;
+            --bg: #0b0b0b; --accent: #f1c40f;
             --f: #95a5a6; --e: #7f8c8d; --d: #27ae60; --c: #2980b9; 
             --b: #8e44ad; --a: #e67e22; --s: #f1c40f; --ss: #e74c3c; --sss: #ff00e1;
         }
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; outline: none; }
-        body { font-family: 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: white; margin: 0; overflow-x: hidden; }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: white; margin: 0; overflow-x: hidden; }
         
-        /* Навигация */
-        nav { background: #000; padding: 12px 8px; display: flex; justify-content: center; gap: 6px; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #222; }
-        .nav-btn { background: #1a1a1a; border: 1px solid #333; color: #777; padding: 10px 0; border-radius: 10px; flex: 1; font-weight: 800; font-size: 0.65rem; transition: 0.2s; cursor: pointer; text-transform: uppercase; }
-        .nav-btn.active { border-color: var(--accent); color: var(--accent); background: #222; box-shadow: 0 0 10px rgba(241, 196, 15, 0.2); }
+        nav { background: #000; padding: 12px; display: flex; justify-content: center; gap: 6px; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #222; }
+        .nav-btn { background: #1a1a1a; border: 1px solid #333; color: #777; padding: 10px; border-radius: 10px; flex: 1; font-weight: bold; font-size: 0.65rem; cursor: pointer; }
+        .nav-btn.active { border-color: var(--accent); color: var(--accent); background: #222; }
 
-        .stats-bar { background: #111; padding: 12px; display: flex; justify-content: space-around; font-size: 0.9rem; border-bottom: 1px solid #222; font-weight: bold; }
-        .gold-text { color: var(--accent); }
+        .stats-bar { background: #111; padding: 10px; display: flex; justify-content: space-around; font-size: 0.85rem; border-bottom: 1px solid #222; }
+        .gold-text { color: var(--accent); font-weight: bold; }
 
         .section { display: none; padding: 15px; animation: fadeIn 0.3s ease; }
         .section.active { display: block; }
@@ -27,38 +26,29 @@
 
         /* Уведомления */
         #toast-container { position: fixed; top: 80px; left: 50%; transform: translateX(-50%); z-index: 2000; width: 90%; max-width: 380px; pointer-events: none; }
-        .toast { background: #1a1a1a; border-left: 4px solid var(--accent); padding: 15px; border-radius: 12px; display: flex; align-items: center; gap: 15px; margin-bottom: 10px; box-shadow: 0 15px 40px rgba(0,0,0,0.7); animation: slideIn 0.5s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards; }
-        @keyframes slideIn { from { transform: translateY(-120%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-        .toast.out { animation: slideOut 0.5s ease forwards; }
-        @keyframes slideOut { to { transform: translateX(120%); opacity: 0; } }
+        .toast { background: #1a1a1a; border-left: 4px solid var(--accent); padding: 12px; border-radius: 10px; display: flex; align-items: center; gap: 12px; margin-bottom: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); animation: slideIn 0.4s ease forwards; }
+        @keyframes slideIn { from { transform: translateY(-100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 
         /* Магазин */
-        .shop-btns { display: flex; flex-direction: column; gap: 12px; max-width: 340px; margin: 0 auto; }
-        .main-btn { border: none; padding: 18px; font-size: 1rem; font-weight: 900; border-radius: 15px; cursor: pointer; transition: 0.1s; color: white; display: flex; justify-content: space-between; align-items: center; }
-        .main-btn:active { transform: scale(0.97); filter: brightness(1.2); }
-
+        .shop-btns { display: flex; flex-direction: column; gap: 10px; max-width: 340px; margin: 0 auto; }
+        .main-btn { border: none; padding: 16px; font-size: 1rem; font-weight: bold; border-radius: 12px; cursor: pointer; color: white; display: flex; justify-content: space-between; }
+        
         /* Карты */
-        #drop-area { margin-top: 25px; display: flex; flex-direction: column; gap: 15px; align-items: center; }
-        .card { width: 200px; height: 280px; background: #000; border: 3px solid white; border-radius: 16px; position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5); animation: cardPop 0.5s cubic-bezier(0.17, 0.88, 0.32, 1.27); }
-        @keyframes cardPop { from { transform: scale(0.4) rotate(-10deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
-        .card-img { width: 100%; height: 190px; object-fit: cover; background: #1a1a1a; }
-        .rank-badge { position: absolute; top: 12px; right: 12px; padding: 4px 10px; border-radius: 8px; font-weight: 900; font-size: 0.85rem; z-index: 5; text-shadow: 0 1px 3px rgba(0,0,0,0.5); }
+        #drop-area { margin-top: 20px; display: flex; flex-direction: column; gap: 15px; align-items: center; }
+        .card { width: 190px; height: 270px; background: #000; border: 3px solid white; border-radius: 15px; position: relative; overflow: hidden; animation: cardPop 0.4s cubic-bezier(0.17, 0.88, 0.32, 1.2); }
+        @keyframes cardPop { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .rank-badge { position: absolute; top: 10px; right: 10px; padding: 3px 8px; border-radius: 6px; font-weight: bold; font-size: 0.8rem; z-index: 2; }
 
-        /* Достижения (Улучшенные) */
-        .achiev-grid { display: flex; flex-direction: column; gap: 10px; }
-        .achiev-card { background: #151515; border-radius: 15px; padding: 12px; display: flex; align-items: center; gap: 15px; border: 1px solid #222; transition: 0.3s; position: relative; overflow: hidden; }
-        .achiev-card.completed { border-color: #2ecc7133; background: linear-gradient(145deg, #151515, #1a251a); }
-        .achiev-icon { width: 55px; height: 55px; object-fit: contain; filter: grayscale(1); opacity: 0.2; transition: 0.5s; }
-        .completed .achiev-icon { filter: grayscale(0); opacity: 1; transform: scale(1.1); }
-        .achiev-info { flex: 1; }
-        .achiev-name { font-weight: 800; font-size: 0.95rem; display: flex; justify-content: space-between; }
-        .progress-box { background: #222; height: 6px; border-radius: 10px; margin-top: 8px; overflow: hidden; }
-        .progress-fill { height: 100%; transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
-        .reward-tag { font-size: 0.65rem; color: var(--accent); font-weight: bold; background: rgba(241, 196, 15, 0.1); padding: 2px 6px; border-radius: 4px; }
+        /* Достижения */
+        .achiev-card { background: #151515; border-radius: 12px; padding: 12px; display: flex; align-items: center; gap: 12px; border: 1px solid #222; margin-bottom: 8px; transition: 0.3s; }
+        .achiev-card.completed { border-color: var(--accent); background: #1a1805; }
+        .achiev-icon { width: 50px; height: 50px; object-fit: contain; filter: grayscale(1); opacity: 0.3; }
+        .completed .achiev-icon { filter: grayscale(0); opacity: 1; }
+        .progress-box { background: #222; height: 6px; border-radius: 10px; margin-top: 6px; overflow: hidden; }
+        .progress-fill { height: 100%; transition: width 0.5s; }
 
-        /* Эффект тряски */
-        @keyframes shake { 0% {transform:translate(0,0)} 25% {transform:translate(-3px,3px)} 50% {transform:translate(3px,-3px)} 75% {transform:translate(-3px,-3px)} }
-        .shake-it { animation: shake 0.2s ease-in-out; }
+        @keyframes shake { 0%,100% {transform:translate(0,0)} 25% {transform:translate(-3px,3px)} 50% {transform:translate(3px,-3px)} }
+        .apply-shake { animation: shake 0.2s ease-in-out; }
     </style>
 </head>
 <body id="game-body">
@@ -66,10 +56,10 @@
 <div id="toast-container"></div>
 
 <nav>
-    <button class="nav-btn active" onclick="showTab('shop', this)">Магазин</button>
-    <button class="nav-btn" onclick="showTab('collection', this)">Коллекция</button>
-    <button class="nav-btn" onclick="showTab('farm', this)">Ферма</button>
-    <button class="nav-btn" onclick="showTab('achievements', this)">Достижения</button>
+    <button class="nav-btn active" onclick="showTab('shop', this)">МАГАЗИН</button>
+    <button class="nav-btn" onclick="showTab('collection', this)">КАРТЫ</button>
+    <button class="nav-btn" onclick="showTab('farm', this)">ФЕРМА</button>
+    <button class="nav-btn" onclick="showTab('achievements', this)">КУБКИ</button>
 </nav>
 
 <div class="stats-bar">
@@ -80,76 +70,74 @@
 
 <div id="shop" class="section active">
     <div class="shop-btns">
-        <button class="main-btn" style="background:var(--f); color:black;" onclick="buyPacks(1, 50)"><span>1 Пакет</span> <span>50 🪙</span></button>
-        <button class="main-btn" style="background:var(--a);" onclick="buyPacks(3, 150)"><span>3 Пакета</span> <span>150 🪙</span></button>
-        <button class="main-btn" style="background:var(--b);" onclick="buyPacks(5, 500)"><span>5 Пакетов</span> <span>500 🪙</span></button>
+        <button class="main-btn" style="background:var(--f); color:black;" onclick="buyPacks(1, 50)"><span>1 ПАК</span> <span>50 🪙</span></button>
+        <button class="main-btn" style="background:var(--d);" onclick="buyPacks(3, 150)"><span>3 ПАКА</span> <span>150 🪙</span></button>
+        <button class="main-btn" style="background:var(--b);" onclick="buyPacks(5, 500)"><span>5 ПАКОВ</span> <span>500 🪙</span></button>
     </div>
     <div id="drop-area"></div>
 </div>
 
 <div id="collection" class="section">
-    <div id="collection-grid" style="display:grid; grid-template-columns: repeat(3, 1fr); gap:10px;"></div>
+    <div id="collection-grid" style="display:grid; grid-template-columns: repeat(3, 1fr); gap:8px;"></div>
 </div>
 
 <div id="farm" class="section">
     <div style="display:flex; gap:10px; margin-bottom:15px;">
-        <button class="nav-btn" style="background:#3498db; color:white;" onclick="autoFillBest()">Авто-выбор</button>
-        <button class="nav-btn" style="background:#2ecc71; color:black;" onclick="upgradeAllFarm()">Улучшить все</button>
+        <button class="nav-btn" style="background:#3498db; color:white;" onclick="autoFillBest()">АВТО</button>
+        <button class="nav-btn" style="background:#2ecc71; color:black;" onclick="upgradeAllFarm()">UP ВСЁ</button>
     </div>
     <div id="farm-slots" style="display:grid; grid-template-columns: repeat(3, 1fr); gap:10px;"></div>
 </div>
 
 <div id="achievements" class="section">
-    <div id="achiev-list" class="achiev-grid"></div>
+    <div id="achiev-list"></div>
 </div>
 
 <script>
-    // Настройки баланса и рангов
     const rankData = {
         'F': { chance: 40, color: '#95a5a6', gps: 1, p: 5, reward: 100, icon: 'Rang_F.png' },
-        'E': { chance: 25, color: '#7f8c8d', gps: 2, p: 10, reward: 250, icon: 'Rang_E.png' },
-        'D': { chance: 15, color: '#27ae60', gps: 5, p: 15, reward: 600, icon: 'Rang_D.png' },
-        'C': { chance: 10, color: '#2980b9', gps: 10, p: 25, reward: 1500, icon: 'Rang_C.png' },
-        'B': { chance: 6, color: '#8e44ad', gps: 20, p: 50, reward: 4000, icon: 'Rang_B.png' },
-        'A': { chance: 3, color: '#e67e22', gps: 45, p: 120, reward: 10000, icon: 'Rang_A.png' },
-        'S': { chance: 0.7, color: '#f1c40f', gps: 100, p: 350, reward: 25000, icon: 'Rang_S.png' },
-        'SS': { chance: 0.2, color: '#e74c3c', gps: 250, p: 800, reward: 75000, icon: 'Rang_SS.png' },
-        'SSS': { chance: 0.1, color: '#ff00e1', gps: 750, p: 2500, reward: 200000, icon: 'Rang_SSS.png' }
+        'E': { chance: 25, color: '#7f8c8d', gps: 2, p: 10, reward: 300, icon: 'Rang_E.png' },
+        'D': { chance: 15, color: '#27ae60', gps: 6, p: 15, reward: 750, icon: 'Rang_D.png' },
+        'C': { chance: 10, color: '#2980b9', gps: 12, p: 30, reward: 2000, icon: 'Rang_C.png' },
+        'B': { chance: 5, color: '#8e44ad', gps: 25, p: 60, reward: 5000, icon: 'Rang_B.png' },
+        'A': { chance: 3, color: '#e67e22', gps: 50, p: 150, reward: 15000, icon: 'Rang_A.png' },
+        'S': { chance: 1.4, color: '#f1c40f', gps: 120, p: 400, reward: 40000, icon: 'Rang_S.png' },
+        'SS': { chance: 0.5, color: '#e74c3c', gps: 300, p: 1000, reward: 100000, icon: 'Rang_SS.png' },
+        'SSS': { chance: 0.1, color: '#ff00e1', gps: 1000, p: 3000, reward: 500000, icon: 'Rang_SSS.png' }
     };
 
-    // Список карт (можешь добавлять сюда бесконечно)
-    const cardList = [
-        { n: "Пыльный дух", r: "F", img: "" }, { n: "Сломанный дрон", r: "F", img: "" }, { n: "Лесной глаз", r: "F", img: "" },
-        { n: "Каменный страж", r: "E", img: "" }, { n: "Ядовитый слизень", r: "E", img: "" }, { n: "Костяной воин", r: "E", img: "" },
-        { n: "Болотный житель", r: "D", img: "" }, { n: "Ледяной дух", r: "D", img: "" },
-        { n: "Кристальный маг", r: "C", img: "" }, { n: "Огненный рыцарь", r: "C", img: "" },
-        { n: "Некромант", r: "B", img: "" }, { n: "Грозовой зверь", r: "B", img: "" },
-        { n: "Дракон Бездны", r: "A", img: "" }, { n: "Ангел Света", r: "S", img: "" },
-        { n: "Бог Войны", r: "SS", img: "" }, { n: "Творец Миров", r: "SSS", img: "" }
+    const cardsRaw = [
+        ["Пыльный дух", "F"], ["Сломанный дрон", "F"], ["Лесной наблюдатель", "F"], ["Треснувший голем", "F"], ["Потерянная тень", "F"],
+        ["Каменный страж", "E"], ["Ядовитый слизень", "E"], ["Костяной разведчик", "E"], ["Тёмный вор", "E"], ["Огненный жук", "E"],
+        ["Болотный зверь", "D"], ["Ледяной скелет", "D"], ["Электро-крыса", "D"], ["Призрачный лучник", "D"], ["Дикий механик", "D"],
+        ["Кристальный маг", "C"], ["Огненный рыцарь", "C"], ["Теневой ассасин", "C"], ["Стальной защитник", "C"], ["Штормовой дух", "C"],
+        ["Кровавый охотник", "B"], ["Песчаный колосс", "B"], ["Некро-призыватель", "B"], ["Грозовой страж", "B"], ["Кибер-берсерк", "B"],
+        ["Драконий воин", "A"], ["Лунный магистр", "A"], ["Фантом клинка", "A"], ["Хранитель портала", "A"], ["Вечный паладин", "A"],
+        ["Повелитель бурь", "S"], ["Демон разлома", "S"], ["Архимаг хаоса", "S"], ["Титан времени", "S"], ["Пожиратель душ", "S"],
+        ["Бог разрушения", "SS"], ["Абсолютный страж", "SS"], ["Король пустоты", "SS"],
+        ["Создатель миров", "SSS"], ["Конец реальности", "SSS"]
     ];
 
     let gold = 100, powerPoints = 0, farmIds = [null, null, null], completedRanks = [];
-    let myCards = cardList.map((c, i) => ({ ...c, id: i, collected: false, lvl: 1 }));
+    let myCards = cardsRaw.map((c, i) => ({ id: i, n: c[0], r: c[1], collected: false, lvl: 1 }));
 
-    // Сохранение и загрузка
     function saveGame() {
         const data = { gold, powerPoints, farmIds, completedRanks, cardData: myCards.filter(c => c.collected).map(c => ({id: c.id, lvl: c.lvl})) };
-        localStorage.setItem('cards_game_pro_v1', JSON.stringify(data));
+        localStorage.setItem('cards_final_save', JSON.stringify(data));
     }
 
     function loadGame() {
-        const saved = JSON.parse(localStorage.getItem('cards_game_pro_v1'));
+        const saved = JSON.parse(localStorage.getItem('cards_final_save'));
         if (saved) {
             gold = saved.gold; powerPoints = saved.powerPoints;
             farmIds = saved.farmIds; completedRanks = saved.completedRanks || [];
-            if (saved.cardData) saved.cardData.forEach(sc => {
+            saved.cardData.forEach(sc => {
                 let c = myCards.find(m => m.id === sc.id);
                 if (c) { c.collected = true; c.lvl = sc.lvl; }
             });
         }
     }
 
-    // Магазин и механика
     function getGps() {
         return farmIds.reduce((sum, id) => id !== null ? sum + (rankData[myCards[id].r].gps * myCards[id].lvl) : sum, 0);
     }
@@ -165,64 +153,50 @@
             for (let r in rankData) { cur += rankData[r].chance; if (rand <= cur) { selR = r; break; } }
             
             const possible = myCards.filter(c => c.r === selR);
-            const card = possible[Math.floor(Math.random() * possible.length)] || myCards[0];
+            const card = possible[Math.floor(Math.random() * possible.length)];
             
             if (card.collected) powerPoints += rankData[card.r].p; else card.collected = true;
             renderCard(card);
         }
         
-        const b = document.getElementById('game-body');
-        b.classList.add('shake-it'); setTimeout(() => b.classList.remove('shake-it'), 200);
+        document.getElementById('game-body').classList.add('apply-shake');
+        setTimeout(() => document.getElementById('game-body').classList.remove('apply-shake'), 200);
         
-        checkAchievements();
-        updateUI();
-        saveGame();
+        checkAchievements(); updateUI(); saveGame();
     }
 
     function renderCard(card) {
-        const area = document.getElementById('drop-area');
         const el = document.createElement('div');
         el.className = 'card'; el.style.borderColor = rankData[card.r].color;
-        el.innerHTML = `
-            <div class="rank-badge" style="background:${rankData[card.r].color}">${card.r}</div>
-            <div class="card-img" style="display:flex;align-items:center;justify-content:center;font-size:3rem;">❓</div>
-            <div style="text-align:center; padding:10px; font-weight:bold;">${card.n}</div>
-        `;
-        area.appendChild(el);
+        el.innerHTML = `<div class="rank-badge" style="background:${rankData[card.r].color}">${card.r}</div>
+                        <div style="height:180px; background:#1a1a1a; display:flex; align-items:center; justify-content:center; font-size:3rem;">🃏</div>
+                        <div style="text-align:center; padding:10px; font-weight:bold;">${card.n}</div>`;
+        document.getElementById('drop-area').appendChild(el);
     }
 
-    // Проверка достижений
     function checkAchievements() {
         Object.keys(rankData).forEach(r => {
             if (!completedRanks.includes(r)) {
-                const rankCards = myCards.filter(c => c.r === r);
-                if (rankCards.length > 0 && rankCards.every(c => c.collected)) {
+                const rCards = myCards.filter(c => c.r === r);
+                if (rCards.every(c => c.collected)) {
                     completedRanks.push(r);
-                    const reward = rankData[r].reward;
-                    gold += reward;
-                    showToast(r, reward);
+                    gold += rankData[r].reward;
+                    showToast(r);
                 }
             }
         });
     }
 
-    function showToast(rank, reward) {
+    function showToast(rank) {
         const container = document.getElementById('toast-container');
         const t = document.createElement('div');
-        t.className = 'toast';
-        t.style.borderLeftColor = rankData[rank].color;
-        t.innerHTML = `
-            <img src="${rankData[rank].icon}" class="toast-img" style="width:40px" onerror="this.style.display='none'">
-            <div>
-                <b style="color:${rankData[rank].color}">РАНГ ${rank} СОБРАН!</b><br>
-                <small>Награда: +${reward} 🪙</small>
-            </div>
-        `;
+        t.className = 'toast'; t.style.borderLeftColor = rankData[rank].color;
+        t.innerHTML = `<img src="${rankData[rank].icon}" style="width:35px" onerror="this.style.display='none'">
+                       <div><b>РАНГ ${rank} СОБРАН!</b><br><small>Награда: +${rankData[rank].reward} 🪙</small></div>`;
         container.appendChild(t);
-        setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 500); }, 4000);
+        setTimeout(() => t.remove(), 4000);
     }
 
-    // Интерфейс
     function updateUI() {
         document.getElementById('gold-display').innerText = Math.floor(gold);
         document.getElementById('gps-display').innerText = getGps().toFixed(1);
@@ -232,8 +206,7 @@
     function showTab(id, btn) {
         document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
         document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-        document.getElementById(id).classList.add('active');
-        btn.classList.add('active');
+        document.getElementById(id).classList.add('active'); btn.classList.add('active');
         if (id === 'achievements') renderAchievements();
         if (id === 'collection') renderCollection();
         if (id === 'farm') renderFarm();
@@ -241,73 +214,59 @@
 
     function renderAchievements() {
         const list = document.getElementById('achiev-list');
-        list.innerHTML = '';
-        Object.keys(rankData).forEach(r => {
+        list.innerHTML = Object.keys(rankData).map(r => {
             const rCards = myCards.filter(c => c.r === r);
-            if (rCards.length === 0) return;
             const collected = rCards.filter(c => c.collected).length;
-            const percent = (collected / rCards.length) * 100;
             const isDone = collected === rCards.length;
-
-            const el = document.createElement('div');
-            el.className = `achiev-card ${isDone ? 'completed' : ''}`;
-            el.innerHTML = `
+            const percent = (collected / rCards.length) * 100;
+            return `<div class="achiev-card ${isDone ? 'completed' : ''}">
                 <img src="${rankData[r].icon}" class="achiev-icon" onerror="this.style.opacity=0.1">
-                <div class="achiev-info">
-                    <div class="achiev-name">
-                        <span>Ранг ${r}</span>
-                        <span class="reward-tag">+${rankData[r].reward} 🪙</span>
+                <div style="flex:1">
+                    <div style="display:flex; justify-content:space-between; font-weight:bold;">
+                        <span style="color:${rankData[r].color}">Ранг ${r}</span>
+                        <small>+${rankData[r].reward} 🪙</small>
                     </div>
-                    <div style="font-size:0.7rem; color:#666;">Собрано карт: ${collected} / ${rCards.length}</div>
-                    <div class="progress-box">
-                        <div class="progress-fill" style="width:${percent}%; background:${rankData[r].color}"></div>
-                    </div>
+                    <div style="font-size:0.7rem; color:#888;">Прогресс: ${collected}/${rCards.length}</div>
+                    <div class="progress-box"><div class="progress-fill" style="width:${percent}%; background:${rankData[r].color}"></div></div>
                 </div>
-                ${isDone ? '<b style="color:#2ecc71; margin-left:10px;">🏆</b>' : ''}
-            `;
-            list.appendChild(el);
-        });
+                ${isDone ? '🏆' : ''}
+            </div>`;
+        }).join('');
     }
 
     function renderCollection() {
-        const grid = document.getElementById('collection-grid');
-        grid.innerHTML = myCards.map(c => `
-            <div style="aspect-ratio:2/3; background:#111; border:1px solid ${c.collected ? rankData[c.r].color : '#222'}; opacity:${c.collected?1:0.2}; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:0.6rem; font-weight:bold;">
-                ${c.collected ? c.r : '?'}
+        document.getElementById('collection-grid').innerHTML = myCards.map(c => `
+            <div style="aspect-ratio:2/3; background:#111; border:1px solid ${c.collected ? rankData[c.r].color : '#222'}; opacity:${c.collected?1:0.2}; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:0.55rem; text-align:center; padding:2px;">
+                ${c.collected ? c.n : '?'}
             </div>
         `).join('');
     }
 
     function renderFarm() {
-        const grid = document.getElementById('farm-slots');
-        grid.innerHTML = farmIds.map((id, i) => {
-            if (id === null) return `<div style="aspect-ratio:2/3; border:2px dashed #222; border-radius:12px; display:flex; align-items:center; justify-content:center; color:#333; font-size:0.6rem;">ПУСТО</div>`;
+        document.getElementById('farm-slots').innerHTML = farmIds.map((id, i) => {
+            if (id === null) return `<div style="aspect-ratio:2/3; border:2px dashed #222; border-radius:10px;"></div>`;
             const c = myCards[id];
-            return `<div style="aspect-ratio:2/3; border:2px solid ${rankData[c.r].color}; border-radius:12px; position:relative; background:rgba(255,255,255,0.02); display:flex; flex-direction:column; align-items:center; justify-content:center;">
-                        <div style="font-size:0.7rem; font-weight:bold; color:${rankData[c.r].color}">${c.r}</div>
-                        <div style="font-size:0.55rem; color:#888;">+${(rankData[c.r].gps*c.lvl).toFixed(1)}/с</div>
-                        <button onclick="removeFarm(${i})" style="position:absolute; top:2px; right:2px; background:#e74c3c; border:none; color:white; border-radius:4px; font-size:0.6rem; padding:2px 5px;">×</button>
+            return `<div style="aspect-ratio:2/3; border:2px solid ${rankData[c.r].color}; border-radius:10px; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
+                        <b style="font-size:0.7rem;">${c.n}</b>
+                        <small style="color:#2ecc71">+${(rankData[c.r].gps*c.lvl).toFixed(1)}</small>
+                        <button onclick="removeFarm(${i})" style="position:absolute; top:2px; right:2px; background:red; border:none; color:white; border-radius:3px; font-size:0.6rem;">×</button>
                     </div>`;
         }).join('');
     }
 
     function removeFarm(idx) { farmIds[idx] = null; renderFarm(); updateUI(); saveGame(); }
-
     function autoFillBest() {
-        const collected = myCards.filter(c => c.collected).sort((a,b) => (rankData[b.r].gps*b.lvl) - (rankData[a.r].gps*a.lvl));
+        const coll = myCards.filter(c => c.collected).sort((a,b) => (rankData[b.r].gps*b.lvl) - (rankData[a.r].gps*a.lvl));
         farmIds = [null, null, null];
-        for(let i=0; i<Math.min(3, collected.length); i++) farmIds[i] = collected[i].id;
+        for(let i=0; i<Math.min(3, coll.length); i++) farmIds[i] = coll[i].id;
         renderFarm(); updateUI(); saveGame();
     }
-
     function upgradeAllFarm() {
         farmIds.forEach(id => { if(id !== null) { const c = myCards[id]; const cost = c.lvl * 50; if(powerPoints >= cost) { powerPoints -= cost; c.lvl++; } } });
         renderFarm(); updateUI(); saveGame();
     }
 
-    // Запуск
-    loadGame();
-    updateUI();
+    loadGame(); updateUI();
     setInterval(() => { gold += getGps(); updateUI(); }, 1000);
     setInterval(saveGame, 5000);
 </script>
